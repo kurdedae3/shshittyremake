@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Token: 0x020000C0 RID: 192
+//adding comments so it look like im doing someting, mean while im playig here cs2 and arguing with green on nuke (refrence)
 public class GameControllerScript : MonoBehaviour
 {
 	// Token: 0x06000963 RID: 2403 RVA: 0x00021A00 File Offset: 0x0001FE00
@@ -34,7 +34,7 @@ public class GameControllerScript : MonoBehaviour
 			player.walkSpeed = 2;
 			player.runSpeed = 2;
 			baldiScrpt.speed *= 2;
-			//dodaj to gówno które sprawia że każdy zapierdala szybciej
+			//dodaj to gówno które sprawia że każdy zapierdala szybciej, i to w huj szybciej
 		}
 		if (this.mode == "hard")
 		{
@@ -131,7 +131,7 @@ public class GameControllerScript : MonoBehaviour
 		{
 			this.warning.SetActive(false); //Set the warning text to be invisible
 		}
-		if (this.player.stamina < 0f)
+		if (this.player.stamina < 0f) //poorly made, like my health irl
         {
             this.warning.SetActive(true);
 			this.sliderfill.GetComponent<Image>().color = Color.red;
@@ -215,7 +215,7 @@ public class GameControllerScript : MonoBehaviour
 		{
 			this.notebookCount.text = this.notebooks.ToString() + "";
 		}
-		if (this.notebooks == 12 && (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder"))
+		if (this.notebooks == 12 && (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder")) //most of those arent even impleneted lol
 		{
 			this.ActivateFinaleMode();
 		}
@@ -271,7 +271,6 @@ public class GameControllerScript : MonoBehaviour
         SceneManager.LoadScene("School");
     }
 
-	// Token: 0x0600096C RID: 2412 RVA: 0x000220D1 File Offset: 0x000204D1
 	public void UnpauseGame()
 	{
 		Time.timeScale = 1f;
@@ -309,6 +308,7 @@ public class GameControllerScript : MonoBehaviour
 		this.entrance_1.Raise();
 		this.entrance_2.Raise();
 		this.entrance_3.Raise();
+		this.playtime.SetActive(true); //PLAYTIME GETS UN(VAC)BANNED
 	}
 
 	public void MoreFinaleModeStuff()

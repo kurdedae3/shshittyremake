@@ -7,15 +7,16 @@ using UnityEngine;
 public class JumpRopeScript : MonoBehaviour
 {
 	// Token: 0x06000048 RID: 72 RVA: 0x000033A4 File Offset: 0x000017A4
-	private void OnEnable()
+	private void OnEnable() //we will see if this tut worked, i bet 100% it will on maybe 78.895987345678436753% 
 	{
 		this.jumpDelay = 1f;
 		this.ropeHit = true;
 		this.jumpStarted = false;
 		this.jumps = 0;
-		this.jumpCount.text = 0 + "/5";
+		this.jumpCount.text = 0 + "/" + requiredJumps;
 		this.cs.jumpHeight = 0f;
 		this.playtime.audioDevice.PlayOneShot(this.playtime.aud_ReadyGo);
+		this.requiredJumps = UnityEngine.Random.Range(7, 23);
 	}
 
 	// Token: 0x06000049 RID: 73 RVA: 0x00003418 File Offset: 0x00001818
@@ -63,9 +64,9 @@ public class JumpRopeScript : MonoBehaviour
 		this.playtime.audioDevice.Stop(); //Stop all of the lines playtime is currently speaking
 		this.playtime.audioDevice.PlayOneShot(this.playtime.aud_Numbers[this.jumps]);
 		this.jumps++;
-		this.jumpCount.text = this.jumps + "/5";
+		this.jumpCount.text = this.jumps + "/" + requiredJumps;
 		this.jumpDelay = 0.5f;
-		if (this.jumps >= 5) //If players complete the minigame
+		if (this.jumps >= requiredJumps) //If players complete the minigame
 		{
 			this.playtime.audioDevice.Stop(); //Stop playtime from talking
 			this.playtime.audioDevice.PlayOneShot(this.playtime.aud_Congrats);
@@ -77,7 +78,7 @@ public class JumpRopeScript : MonoBehaviour
 	private void Fail()
 	{
 		this.jumps = 0; //Reset jumps
-		this.jumpCount.text = this.jumps + "/5";
+		this.jumpCount.text = this.jumps + "/" + requiredJumps;
 		this.jumpDelay = 2f; //Set the jump delay to 2 seconds to allow playtime to finish her line before the rope starts again
 		this.playtime.audioDevice.PlayOneShot(this.playtime.aud_Oops);
 	}
@@ -114,4 +115,6 @@ public class JumpRopeScript : MonoBehaviour
 
 	// Token: 0x04000062 RID: 98
 	public bool jumpStarted;
+
+	public int requiredJumps;	
 }

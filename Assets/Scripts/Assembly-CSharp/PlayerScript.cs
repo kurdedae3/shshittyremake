@@ -27,7 +27,7 @@ public class PlayerScript : MonoBehaviour
 	// Token: 0x060009D4 RID: 2516 RVA: 0x00025D04 File Offset: 0x00024104
 	private void Update()
 	{
-		this.CheckHealthHudCosmetic();
+		this.hujhud();
 		this.healthtext.text = health.ToString();
 		this.healthbar.value = health;
 		base.transform.position = new Vector3(base.transform.position.x, this.height, base.transform.position.z);
@@ -170,16 +170,16 @@ public class PlayerScript : MonoBehaviour
 			this.ActivateJumpRope();
 		}
 	}
-
-	private void CheckHealthHudCosmetic()
+	//
+	private void hujhud() //this here justchanges color of the icons and text and slider when health is like (3 and below) (yay its so lowquality i can just do shit)
 	{
-		if (this.health <= 3)
+		if (this.health <= 3) /* do something idk */
 		{
-			this.sliderhealthfill.GetComponent<Image>().color = Color.red;
-			this.healthBarimg.GetComponent<RawImage>().color = Color.red;
-			this.healthtext.GetComponent<TMP_Text>().color = Color.red;
+			this.sliderhealthfill.GetComponent<Image>().color = Color.red;//a
+			this.healthBarimg.GetComponent<RawImage>().color = Color.red;//a
+			this.healthtext.GetComponent<TMP_Text>().color = Color.red;//a
 		}
-		else
+		else //do poo
 		{
 			this.sliderhealthfill.GetComponent<Image>().color = Color.white;
 			this.healthBarimg.GetComponent<RawImage>().color = Color.white;
@@ -187,19 +187,17 @@ public class PlayerScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060009D9 RID: 2521 RVA: 0x0002638C File Offset: 0x0002478C
-	public IEnumerator KeepTheHudOff()
+	/*public IEnumerator KeepTheHudOff()
 	{
-		while (this.gameOver)
+		while (this.gameOver) //the letter A 
 		{
-			//this.hud.enabled = false;
 			this.mobile1.enabled = false;
 			this.mobile2.enabled = false;
 			this.jumpRopeScreen.SetActive(false);
 			yield return new WaitForEndOfFrame();
 		}
 		yield break;
-	}
+	}*/
 
 	// Token: 0x060009DA RID: 2522 RVA: 0x000263A8 File Offset: 0x000247A8
 	private void OnTriggerStay(Collider other)
@@ -258,7 +256,7 @@ public class PlayerScript : MonoBehaviour
 		this.jumpRopeScreen.SetActive(true);
 		this.jumpRope = true;
 		this.frozenPosition = base.transform.position;
-	}
+	}//jebac piłke nożną, i sport
 
 	// Token: 0x060009DF RID: 2527 RVA: 0x0002651F File Offset: 0x0002491F
 	public void DeactivateJumpRope()
@@ -268,14 +266,19 @@ public class PlayerScript : MonoBehaviour
 	}
 
 	// Token: 0x060009E0 RID: 2528 RVA: 0x00026534 File Offset: 0x00024934
-	public void ActivateBoots()
+	public void ActivateBoots()//jebac dziady cz2
 	{
 		this.bootsActive = true;
 		base.StartCoroutine(this.BootTimer());
 	}
 
+	/* 
+	note: napisz tu essay
+	
+	*/
+
 	// Token: 0x060009E1 RID: 2529 RVA: 0x0002654C File Offset: 0x0002494C
-	private IEnumerator BootTimer()
+	private IEnumerator BootTimer()//jebac quovadis
 	{
 		float time = 15f;
 		while (time > 0f)
@@ -425,5 +428,5 @@ public class PlayerScript : MonoBehaviour
 	public GameObject fakehud;
 	public GameObject gameOverScreen;
 	public RawImage healthBarimg;
-	public Image sliderhealthfill;
+	public Image sliderhealthfill; //przynajmniej cos robie (whole point of this is to be low quality)
 }

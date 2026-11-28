@@ -86,8 +86,8 @@ public class PlaytimeScript : MonoBehaviour
 	{
 		this.animator.SetBool("disappointed", false); //No longer be sad
 		this.agent.SetDestination(this.player.position); // Go after the player
-		this.agent.speed = 20f; // Speed up
-		this.coolDown = 0.2f;
+		this.agent.speed = 30f; // Speed up
+		this.coolDown = 0.05f;
 		if (!this.playerSpotted)
 		{
 			this.playerSpotted = true;
