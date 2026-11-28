@@ -447,8 +447,8 @@ public class GameControllerScript : MonoBehaviour
 		{
 			if (this.item[this.itemSelected] == 1)
 			{
-				this.player.health+=UnityEngine.Random.Range(9, 12);;
-				this.player.stamina = this.player.maxStamina * 2f;
+				this.player.health+=UnityEngine.Random.Range(11, 13); //im dumb, im really fucking dumb
+				this.player.stamina = this.player.maxStamina * 3f;
 				this.ResetItem();
 			}
 			else if (this.item[this.itemSelected] == 2)
@@ -498,6 +498,16 @@ public class GameControllerScript : MonoBehaviour
 					{
 						this.ResetItem();
 						this.CollectItem(1);
+					}
+					else if (raycastHit3.collider.name == "PowderMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
+					{
+						this.ResetItem();
+						this.CollectItem(1);
+					}
+					else if (raycastHit3.collider.name == "RandomItemMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
+					{
+						this.ResetItem();
+						this.CollectItem(UnityEngine.Random.Range(1, 11));
 					}
 					else if (raycastHit3.collider.name == "PayPhone" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
 					{
