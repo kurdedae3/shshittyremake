@@ -19,7 +19,7 @@ jobs:
         run: |
           jq -n \
             --arg content "@everyone" \
-            --arg title "pushing to hard" \
+            --arg title "commit & update" \
             --arg desc "$COMMIT_MSG" \
             --arg url "$COMMIT_URL" \
             --arg author "$AUTHOR" \
