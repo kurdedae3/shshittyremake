@@ -28,7 +28,7 @@ public class TotalyNotValveAntiCheat : MonoBehaviour
         }
         if (cheaterr==false)
         {
-            Debug.Log("[TotalyNotValveAntiCheatLog]:no cheat, good boy/girl/nonbinary person/human");
+            Debug.Log("[Better then VAC]:no cheat, good boy/girl/nonbinary/agender person/any other (iloveyou) person/human");
         }
     }
 

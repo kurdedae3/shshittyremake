@@ -154,9 +154,9 @@ public class PlayerScript : MonoBehaviour
 	{
 		if (other.transform.name == "Baldi" & !gc.debugMode)
         {
-            this.health-=2f;
+            this.health-=UnityEngine.Random.Range(5, 31); //deadly man
 			this.audioDevice.PlayOneShot(this.aud_cs_damage);
-			if (this.health == 0)
+			if (this.health <= 0)
             {
                 gameOver = true;
 				this.fakehud.SetActive(false);
@@ -173,7 +173,7 @@ public class PlayerScript : MonoBehaviour
 	//
 	private void hujhud() //this here justchanges color of the icons and text and slider when health is like (3 and below) (yay its so lowquality i can just do shit)
 	{
-		if (this.health <= 3) /* do something idk */
+		if (this.health <= 30) /* do something idk */
 		{
 			this.sliderhealthfill.GetComponent<Image>().color = Color.red;//a
 			this.healthBarimg.GetComponent<RawImage>().color = Color.red;//a

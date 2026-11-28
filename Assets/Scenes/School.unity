@@ -144424,7 +144424,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3614}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3, z: -7}
+  m_LocalPosition: {x: 0, y: 3, z: 13.75}
   m_LocalScale: {x: 35, y: 5, z: 15}
   m_Children: []
   m_Father: {fileID: 7600}
@@ -155675,7 +155675,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4399}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5, z: -15}
+  m_LocalPosition: {x: 0, y: 5, z: 5}
   m_LocalScale: {x: 10, y: 10, z: 1}
   m_Children: []
   m_Father: {fileID: 7600}
@@ -394297,6 +394297,8 @@ MonoBehaviour:
   sprintBar: {fileID: 1471550743}
   sliderfill: {fileID: 67836700}
   aud_ItemPickup: {fileID: 8300000, guid: de739febd75dfd898bd4d6ad7da2a742, type: 3}
+  detailtext: {fileID: 1029201913348308773}
+  detailtextnoteboos: {fileID: 1262694661}
 --- !u!114 &21219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394449,7 +394451,7 @@ MonoBehaviour:
   hud: {fileID: 21019}
   mobile1: {fileID: 21015}
   mobile2: {fileID: 21018}
-  health: 10
+  health: 100
   healthbar: {fileID: 937373823}
   healthtext: {fileID: 628375698}
   audioDevice: {fileID: 1218}
@@ -466112,7 +466114,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 529917147}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 0}
   m_CullingMode: 0
@@ -466130,7 +466132,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 529917147}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5da389dcbee551743a199346eed05afe, type: 3}
   m_Name: 
@@ -562785,6 +562787,12 @@ Transform:
   m_Father: {fileID: 1317365851}
   m_RootOrder: 25
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!1 &1262694661 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1029201913348306132, guid: 316f27f035709c4e9bdd578161de716b,
+    type: 3}
+  m_PrefabInstance: {fileID: 1029201913348308772}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1264072128
 GameObject:
   m_ObjectHideFlags: 0
@@ -677353,6 +677361,12 @@ PrefabInstance:
       objectReference: {fileID: 21218}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 316f27f035709c4e9bdd578161de716b, type: 3}
+--- !u!1 &1029201913348308773 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 99858407793229345, guid: 316f27f035709c4e9bdd578161de716b,
+    type: 3}
+  m_PrefabInstance: {fileID: 1029201913348308772}
+  m_PrefabAsset: {fileID: 0}
 --- !u!33 &5537812023399344979
 MeshFilter:
   m_ObjectHideFlags: 0

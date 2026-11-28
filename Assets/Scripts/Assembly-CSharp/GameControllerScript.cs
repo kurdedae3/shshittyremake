@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -207,7 +207,7 @@ public class GameControllerScript : MonoBehaviour
 	// Token: 0x06000966 RID: 2406 RVA: 0x00021F8C File Offset: 0x0002038C
 	private void UpdateNotebookCount()
 	{
-		if (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder")
+		if (this.mode != "endless") //if (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder")
 		{
 			this.notebookCount.text = this.notebooks.ToString() + "";
 		}
@@ -215,10 +215,14 @@ public class GameControllerScript : MonoBehaviour
 		{
 			this.notebookCount.text = this.notebooks.ToString() + "";
 		}
-		if (this.notebooks == 12 && (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder")) //most of those arent even impleneted lol
+		if (this.notebooks == 12 && (this.mode != "endless")) //most of those arent even impleneted lol
 		{
 			this.ActivateFinaleMode();
 		}
+		/*if (this.notebooks == 12 && (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder")) //most of those arent even impleneted lol
+		{
+			this.ActivateFinaleMode();
+		}*/
 	}
 
 	// Token: 0x06000967 RID: 2407 RVA: 0x00022024 File Offset: 0x00020424
@@ -291,7 +295,7 @@ public class GameControllerScript : MonoBehaviour
 		this.baldi.SetActive(true); //Turns on Baldi
         this.principal.SetActive(true); //Turns on Principal
         this.crafters.SetActive(true); //Turns on Crafters
-        this.playtime.SetActive(true); //Turns on Playtime
+        //this.playtime.SetActive(true); //Turns on Playtime, oh wait she's VAC banned
         this.gottaSweep.SetActive(true); //Turns on Gotta Sweep
         this.bully.SetActive(true); //Turns on Bully
         this.firstPrize.SetActive(true); //Turns on First-Prize
@@ -362,7 +366,7 @@ public class GameControllerScript : MonoBehaviour
 			this.quarter.SetActive(true);
 			this.tutorBaldi.PlayOneShot(this.aud_Prize);
 		}
-		else if (this.notebooks == 12 && (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder"))
+		else if (this.notebooks == 12 && (this.mode != "endless"))
 		{
 			this.audioDevice.PlayOneShot(this.aud_AllNotebooks, 0.8f);
 		}
@@ -443,7 +447,7 @@ public class GameControllerScript : MonoBehaviour
 		{
 			if (this.item[this.itemSelected] == 1)
 			{
-				this.player.health+=1f;
+				this.player.health+=UnityEngine.Random.Range(9, 12);;
 				this.player.stamina = this.player.maxStamina * 2f;
 				this.ResetItem();
 			}
@@ -659,6 +663,8 @@ public class GameControllerScript : MonoBehaviour
 			this.audioDevice.clip = this.aud_MachineQuiet;
 			this.audioDevice.loop = true;
 			this.audioDevice.Play();
+			this.detailtext.SetActive(true);
+			this.detailtextnoteboos.SetActive(true);
 		}
 		if (this.exitsReached == 2) //Play a sound
 		{
@@ -927,6 +933,9 @@ public class GameControllerScript : MonoBehaviour
 	public RawImage sprintBar;
 	public Image sliderfill;
 	public AudioClip aud_ItemPickup;
+
+	public GameObject detailtext;
+	public GameObject detailtextnoteboos;
 
 	//public EndGameScript endGameScript;
 	//	public GameObject bomb;
