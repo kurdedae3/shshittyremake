@@ -2,6 +2,8 @@
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
+    <CscToolPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Tools/RoslynScripts</CscToolPath>
+    <CscToolExe>unity_csc.sh</CscToolExe>
   </PropertyGroup>
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -9,7 +11,7 @@
     <ProductVersion>10.0.20506</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace></RootNamespace>
-    <ProjectGuid>{ad5d39b6-6ac7-0bd8-f3bd-9dcbded23b79}</ProjectGuid>
+    <ProjectGuid>{B6395DAD-C76A-D80B-F3BD-9DCBDED23B79}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <AssemblyName>Assembly-CSharp</AssemblyName>
@@ -28,6 +30,15 @@
     <NoWarn>0169</NoWarn>
     <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
   </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>Temp\bin\Release\</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>0169</NoWarn>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+  </PropertyGroup>
   <PropertyGroup>
     <NoConfig>true</NoConfig>
     <NoStdLib>true</NoStdLib>
@@ -36,690 +47,698 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
-     <Compile Include="Assets/Scripts/Assembly-CSharp/AILocationSelectorScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/AgentTest.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/AlarmClockScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/AmbienceScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/AudioQueueScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/BackButtonScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/BaldiScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/BasicButtonScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/Billboard.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/BsodaEffectScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/BsodaSparyScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/BullyScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/CameraScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/CameraScript_Simple.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/ClickIndicator.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/ClickableTest.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/CraftersScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/CraftersTriggerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/CursorControllerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/DarkDoorScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/DebugFirstPrizeScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/DebugScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/DefaultSettingsScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/DetentionTextScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/Discord.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/DoorScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/EndlessNotebookScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/EndlessTextScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/EntranceScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/ExitButtonScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/ExitTriggerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/FacultyTriggerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/FirstPrizeScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/FirstPrizeSpriteScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/GameControllerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/GameOverScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/HandControllerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/HuggingScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/InputTypeManager.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/ItemImageScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/JumpRopeScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/MaterialKit/DpCanvasScaler.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/MathGameScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/MenuController.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/MobileController.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/MouseSliderScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/MouseoverScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/MoveTest.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/NearExitTriggerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/NeedMoreScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/NoKeyboardScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/NotebookScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/OnAwakeTrigger.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/OptionsManager.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PauseMenuScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PickupAnimationScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PickupScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PlatformSpecificMenu.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PlayerMovement.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PlayerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PlaytimeScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/PrincipalScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/QuarterSpawnScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/SOClock.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/ScoreScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/Script.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/SecretScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/ShootScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/StartButton.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/StartRoundTimer.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/SweepScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/SwingingDoorScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/TNVACMainMenu.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/TapePlayerScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/TextUnderliner.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/TimerCountUp.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/TotalyNotValveAntiCheat.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/UIController.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/UiManager.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/UiSettings.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/WarningScreenScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/YouWonScript.cs" />
-     <Compile Include="Assets/Scripts/Assembly-CSharp/przestansiegapicnamojprofil.cs" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMPro.cginc" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_SDF-Mobile Overlay.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_Bitmap.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_SDF-Surface-Mobile.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_SDF-Surface.shader" />
-     <None Include="Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_Bitmap-Custom-Atlas.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_SDF.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMPro_Properties.cginc" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMPro_Surface.cginc" />
-     <None Include="Assets/Scenes/OSB_Navigation/ReadMe.txt" />
-     <None Include="Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_SDF-Mobile Masking.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_SDF Overlay.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_Bitmap-Mobile.shader" />
-     <None Include="Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_SDF-Mobile.shader" />
-     <None Include="Assets/TextMesh Pro/Resources/Shaders/TMP_Sprite.shader" />
     <Reference Include="UnityEngine">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AIModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AccessibilityModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AccessibilityModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AndroidJNIModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AndroidJNIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AnimationModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AnimationModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AssetBundleModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AudioModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AudioModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ClothModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ClothModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ClusterInputModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterInputModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ClusterRendererModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterRendererModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CrashReportingModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.CrashReportingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.DSPGraphModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.DSPGraphModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.DirectorModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.DirectorModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.GameCenterModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.GameCenterModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.GridModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.GridModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.HotReloadModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.HotReloadModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.IMGUIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ImageConversionModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ImageConversionModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.InputModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.JSONSerializeModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.LocalizationModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.LocalizationModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ParticleSystemModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.PerformanceReportingModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.PerformanceReportingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.PhysicsModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.Physics2DModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.Physics2DModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ProfilerModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ProfilerModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ScreenCaptureModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ScreenCaptureModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.SharedInternalsModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SharedInternalsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.SpriteMaskModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteMaskModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.SpriteShapeModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteShapeModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.StreamingModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.StreamingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.SubstanceModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SubstanceModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.SubsystemsModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SubsystemsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TLSModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TLSModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TerrainModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TerrainPhysicsModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainPhysicsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextCoreModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TextRenderingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TilemapModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TilemapModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UIModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UIElementsModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UIElementsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UNETModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UNETModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UmbraModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UmbraModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityAnalyticsModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityConnectModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityConnectModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityTestProtocolModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityTestProtocolModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityWebRequestModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityWebRequestAssetBundleModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityWebRequestTextureModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestTextureModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UnityWebRequestWWWModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestWWWModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.VFXModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VFXModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.VRModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VRModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.VehiclesModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VehiclesModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.VideoModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VideoModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.WindModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.XRModule">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll</HintPath>
+      <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.dll</HintPath>
     </Reference>
     <Reference Include="UnityEditor">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEditor.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEditor.iOS.Extensions.Xcode">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.Xcode.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEditor.iOS.Extensions.Common">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="netstandard">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/ref/2.0.0/netstandard.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Win32.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/Microsoft.Win32.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.AppContext">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.AppContext.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Collections.Concurrent">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.Concurrent.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Collections.NonGeneric">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.NonGeneric.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Collections.Specialized">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.Specialized.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Collections">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ComponentModel.EventBasedAsync">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.EventBasedAsync.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ComponentModel.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ComponentModel.TypeConverter">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.TypeConverter.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ComponentModel">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Console">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Console.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Data.Common">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Data.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.Contracts">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Contracts.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.Debug">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Debug.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.FileVersionInfo">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.FileVersionInfo.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.Process">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Process.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.StackTrace">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.StackTrace.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.TextWriterTraceListener">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.TextWriterTraceListener.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.Tools">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Tools.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.TraceSource">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.TraceSource.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Diagnostics.Tracing">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Tracing.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Drawing.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Drawing.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Dynamic.Runtime">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Dynamic.Runtime.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Globalization.Calendars">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Globalization.Calendars.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Globalization.Extensions">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Globalization.Extensions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Globalization">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Globalization.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.Compression.ZipFile">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.Compression.ZipFile.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.Compression">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.Compression.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.FileSystem.DriveInfo">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.DriveInfo.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.FileSystem.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.FileSystem.Watcher">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.Watcher.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.FileSystem">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.IsolatedStorage">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.IsolatedStorage.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.MemoryMappedFiles">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.MemoryMappedFiles.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.Pipes">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.Pipes.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.UnmanagedMemoryStream">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.UnmanagedMemoryStream.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Linq.Expressions">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.Expressions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Linq.Parallel">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.Parallel.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Linq.Queryable">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.Queryable.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Linq">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.Http">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Http.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.NameResolution">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.NameResolution.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.NetworkInformation">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.NetworkInformation.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.Ping">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Ping.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.Requests">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Requests.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.Security">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Security.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.Sockets">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Sockets.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.WebHeaderCollection">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.WebHeaderCollection.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.WebSockets.Client">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.WebSockets.Client.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net.WebSockets">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.WebSockets.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ObjectModel">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ObjectModel.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Reflection.Extensions">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Reflection.Extensions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Reflection.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Reflection.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Reflection">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Reflection.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Resources.Reader">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Resources.Reader.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Resources.ResourceManager">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Resources.ResourceManager.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Resources.Writer">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Resources.Writer.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.CompilerServices.VisualC">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.CompilerServices.VisualC.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Extensions">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Extensions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Handles">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Handles.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.InteropServices.RuntimeInformation">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.InteropServices">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.InteropServices.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Numerics">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Numerics.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization.Formatters">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Formatters.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization.Json">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization.Xml">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Xml.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.Claims">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Claims.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.Cryptography.Algorithms">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Algorithms.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.Cryptography.Csp">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Csp.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.Cryptography.Encoding">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Encoding.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.Cryptography.Primitives">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.Cryptography.X509Certificates">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.X509Certificates.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.Principal">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Principal.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Security.SecureString">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.SecureString.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.Encoding.Extensions">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Text.Encoding.Extensions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.Encoding">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Text.Encoding.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.RegularExpressions">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Text.RegularExpressions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Overlapped">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Overlapped.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Tasks.Parallel">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Tasks.Parallel.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Tasks">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Tasks.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Thread">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Thread.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.ThreadPool">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.ThreadPool.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Timer">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Timer.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ValueTuple">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ValueTuple.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.ReaderWriter">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.ReaderWriter.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.XDocument">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XDocument.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.XPath.XDocument">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XPath.XDocument.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.XPath">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XPath.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.XmlDocument">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XmlDocument.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.XmlSerializer">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XmlSerializer.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Numerics.Vectors">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/Extensions/2.0.0/System.Numerics.Vectors.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.InteropServices.WindowsRuntime">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ComponentModel.Composition">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.ComponentModel.Composition.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Core">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Data">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Data.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Drawing">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Drawing.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.Compression.FileSystem">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.IO.Compression.FileSystem.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Net">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Net.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Numerics">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Numerics.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Runtime.Serialization.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ServiceModel.Web">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.ServiceModel.Web.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Transactions">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Transactions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Web.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Windows">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Windows.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.Linq">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Xml.Linq.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.Serialization">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Xml.Serialization.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Xml.dll</HintPath>
-    </Reference>
-    <Reference Include="System">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.dll</HintPath>
-    </Reference>
-    <Reference Include="mscorlib">
-        <HintPath>/home/debil/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/mscorlib.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.Timeline.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.Timeline.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.Toolchain.Win-x86_64-Linux-x86_64">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.Toolchain.Win-x86_64-Linux-x86_64.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.VSCode.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.VSCode.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.TextMeshPro.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.Timeline">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.Timeline.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.Rider.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.Rider.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.2D.Sprite.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.2D.Sprite.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.Sysroot.Linux_x86_64">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.Sysroot.Linux_x86_64.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.VisualStudio.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.VisualStudio.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.Toolchain.Linux-x86_64">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.Toolchain.Linux-x86_64.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.SysrootPackage.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.SysrootPackage.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.TextMeshPro">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.TextMeshPro.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.PlasticSCM.Editor">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/Unity.PlasticSCM.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEditor.UI">
-        <HintPath>/home/debil/shshittyremake/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
-    </Reference>
+      <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEditor.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+     <Compile Include="Assets\Scripts\Assembly-CSharp\AILocationSelectorScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\AgentTest.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\AlarmClockScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\AmbienceScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\AudioQueueScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\BackButtonScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\BaldiScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\BasicButtonScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\Billboard.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\BsodaEffectScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\BsodaSparyScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\BullyScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\CameraScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\CameraScript_Simple.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\ClickIndicator.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\ClickableTest.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\CraftersScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\CraftersTriggerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\CursorControllerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\DarkDoorScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\DebugFirstPrizeScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\DebugScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\DefaultSettingsScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\DetentionTextScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\Discord.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\DoorScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\EndlessNotebookScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\EndlessTextScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\EntranceScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\ExitButtonScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\ExitTriggerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\FacultyTriggerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\FirstPrizeScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\FirstPrizeSpriteScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\GameControllerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\GameOverScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\HandControllerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\HuggingScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\InputTypeManager.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\ItemImageScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\JumpRopeScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\MaterialKit\DpCanvasScaler.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\MathGameScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\MenuController.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\MobileController.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\MouseSliderScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\MouseoverScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\MoveTest.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\NearExitTriggerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\NeedMoreScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\NoKeyboardScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\NotebookScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\OnAwakeTrigger.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\OptionsManager.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PauseMenuScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PickupAnimationScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PickupScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PlatformSpecificMenu.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PlayerMovement.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PlayerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PlaytimeScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\PrincipalScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\Properties\AssemblyInfo.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\QuarterSpawnScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\SOClock.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\ScoreScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\Script.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\SecretScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\ShootScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\StartButton.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\StartRoundTimer.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\SweepScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\SwingingDoorScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\TNVACMainMenu.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\TapePlayerScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\TextUnderliner.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\TimerCountUp.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\TotalyNotValveAntiCheat.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\UIController.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\UiManager.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\UiSettings.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\WarningScreenScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\YouWonScript.cs" />
+     <Compile Include="Assets\Scripts\Assembly-CSharp\przestansiegapicnamojprofil.cs" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMPro.cginc" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile Overlay.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_Bitmap.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_SDF-Surface-Mobile.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_SDF-Surface.shader" />
+     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_Bitmap-Custom-Atlas.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_SDF.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMPro_Properties.cginc" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMPro_Surface.cginc" />
+     <None Include="Assets\Scenes\OSB_Navigation\ReadMe.txt" />
+     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile Masking.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_SDF Overlay.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_Bitmap-Mobile.shader" />
+     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\Shaders\TMP_Sprite.shader" />
+ <Reference Include="UnityEngine">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.AIModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AIModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.AccessibilityModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AccessibilityModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.AndroidJNIModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AndroidJNIModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.AnimationModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AnimationModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.AssetBundleModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.AudioModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.AudioModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.ClothModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ClothModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.ClusterInputModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterInputModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.ClusterRendererModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterRendererModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.CoreModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.CoreModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.CrashReportingModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.CrashReportingModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.DSPGraphModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.DSPGraphModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.DirectorModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.DirectorModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.GameCenterModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.GameCenterModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.GridModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.GridModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.HotReloadModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.HotReloadModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.IMGUIModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.IMGUIModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.ImageConversionModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ImageConversionModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.InputModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.InputModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.InputLegacyModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.JSONSerializeModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.LocalizationModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.LocalizationModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.ParticleSystemModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.PerformanceReportingModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.PerformanceReportingModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.PhysicsModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.Physics2DModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.Physics2DModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.ProfilerModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ProfilerModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.ScreenCaptureModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.ScreenCaptureModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.SharedInternalsModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SharedInternalsModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.SpriteMaskModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteMaskModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.SpriteShapeModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteShapeModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.StreamingModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.StreamingModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.SubstanceModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SubstanceModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.SubsystemsModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.SubsystemsModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.TLSModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TLSModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.TerrainModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.TerrainPhysicsModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainPhysicsModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.TextCoreModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.TextRenderingModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TextRenderingModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.TilemapModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.TilemapModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UIModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UIModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UIElementsModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UIElementsModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UNETModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UNETModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UmbraModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UmbraModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityAnalyticsModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityConnectModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityConnectModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityTestProtocolModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityTestProtocolModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityWebRequestModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityWebRequestAssetBundleModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityWebRequestTextureModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestTextureModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UnityWebRequestWWWModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestWWWModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.VFXModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VFXModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.VRModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VRModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.VehiclesModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VehiclesModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.VideoModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.VideoModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.WindModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.XRModule">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEditor">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/Managed/UnityEditor.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEditor.iOS.Extensions.Xcode">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.Xcode.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEditor.iOS.Extensions.Common">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.Common.dll</HintPath>
+ </Reference>
+ <Reference Include="netstandard">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/ref/2.0.0/netstandard.dll</HintPath>
+ </Reference>
+ <Reference Include="Microsoft.Win32.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/Microsoft.Win32.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.AppContext">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.AppContext.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Collections.Concurrent">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.Concurrent.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Collections.NonGeneric">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.NonGeneric.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Collections.Specialized">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.Specialized.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Collections">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Collections.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ComponentModel.EventBasedAsync">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.EventBasedAsync.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ComponentModel.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ComponentModel.TypeConverter">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.TypeConverter.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ComponentModel">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ComponentModel.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Console">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Console.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Data.Common">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Data.Common.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.Contracts">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Contracts.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.Debug">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Debug.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.FileVersionInfo">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.FileVersionInfo.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.Process">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Process.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.StackTrace">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.StackTrace.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.TextWriterTraceListener">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.TextWriterTraceListener.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.Tools">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Tools.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.TraceSource">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.TraceSource.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Diagnostics.Tracing">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Diagnostics.Tracing.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Drawing.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Drawing.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Dynamic.Runtime">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Dynamic.Runtime.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Globalization.Calendars">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Globalization.Calendars.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Globalization.Extensions">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Globalization.Extensions.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Globalization">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Globalization.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.Compression.ZipFile">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.Compression.ZipFile.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.Compression">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.Compression.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.FileSystem.DriveInfo">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.DriveInfo.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.FileSystem.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.FileSystem.Watcher">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.Watcher.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.FileSystem">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.FileSystem.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.IsolatedStorage">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.IsolatedStorage.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.MemoryMappedFiles">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.MemoryMappedFiles.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.Pipes">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.Pipes.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.UnmanagedMemoryStream">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.UnmanagedMemoryStream.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.IO.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Linq.Expressions">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.Expressions.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Linq.Parallel">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.Parallel.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Linq.Queryable">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.Queryable.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Linq">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Linq.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.Http">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Http.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.NameResolution">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.NameResolution.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.NetworkInformation">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.NetworkInformation.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.Ping">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Ping.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.Requests">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Requests.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.Security">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Security.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.Sockets">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.Sockets.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.WebHeaderCollection">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.WebHeaderCollection.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.WebSockets.Client">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.WebSockets.Client.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net.WebSockets">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Net.WebSockets.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ObjectModel">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ObjectModel.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Reflection.Extensions">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Reflection.Extensions.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Reflection.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Reflection.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Reflection">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Reflection.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Resources.Reader">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Resources.Reader.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Resources.ResourceManager">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Resources.ResourceManager.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Resources.Writer">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Resources.Writer.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.CompilerServices.VisualC">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.CompilerServices.VisualC.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Extensions">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Extensions.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Handles">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Handles.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.InteropServices.RuntimeInformation">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.InteropServices">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.InteropServices.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Numerics">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Numerics.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Serialization.Formatters">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Formatters.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Serialization.Json">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Json.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Serialization.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Serialization.Xml">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.Serialization.Xml.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Runtime.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.Claims">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Claims.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.Cryptography.Algorithms">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Algorithms.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.Cryptography.Csp">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Csp.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.Cryptography.Encoding">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Encoding.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.Cryptography.Primitives">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.Primitives.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.Cryptography.X509Certificates">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Cryptography.X509Certificates.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.Principal">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.Principal.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Security.SecureString">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Security.SecureString.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Text.Encoding.Extensions">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Text.Encoding.Extensions.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Text.Encoding">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Text.Encoding.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Text.RegularExpressions">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Text.RegularExpressions.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Threading.Overlapped">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Overlapped.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Threading.Tasks.Parallel">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Tasks.Parallel.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Threading.Tasks">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Tasks.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Threading.Thread">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Thread.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Threading.ThreadPool">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.ThreadPool.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Threading.Timer">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.Timer.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Threading">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Threading.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ValueTuple">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.ValueTuple.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.ReaderWriter">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.ReaderWriter.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.XDocument">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XDocument.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.XPath.XDocument">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XPath.XDocument.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.XPath">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XPath.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.XmlDocument">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XmlDocument.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.XmlSerializer">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netstandard/System.Xml.XmlSerializer.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Numerics.Vectors">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/Extensions/2.0.0/System.Numerics.Vectors.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.InteropServices.WindowsRuntime">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ComponentModel.Composition">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.ComponentModel.Composition.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Core">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Core.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Data">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Data.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Drawing">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Drawing.dll</HintPath>
+ </Reference>
+ <Reference Include="System.IO.Compression.FileSystem">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.IO.Compression.FileSystem.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Net">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Net.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Numerics">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Numerics.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Runtime.Serialization">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Runtime.Serialization.dll</HintPath>
+ </Reference>
+ <Reference Include="System.ServiceModel.Web">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.ServiceModel.Web.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Transactions">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Transactions.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Web">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Web.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Windows">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Windows.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.Linq">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Xml.Linq.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml.Serialization">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Xml.Serialization.dll</HintPath>
+ </Reference>
+ <Reference Include="System.Xml">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.Xml.dll</HintPath>
+ </Reference>
+ <Reference Include="System">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/System.dll</HintPath>
+ </Reference>
+ <Reference Include="mscorlib">
+ <HintPath>/home/kurwa/Unity/Hub/Editor/2019.4.41f2/Editor/Data/NetStandard/compat/2.0.0/shims/netfx/mscorlib.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.Timeline.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.Timeline.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.Toolchain.Win-x86_64-Linux-x86_64">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.Toolchain.Win-x86_64-Linux-x86_64.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.VSCode.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.VSCode.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.TextMeshPro.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEngine.UI">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.Timeline">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.Timeline.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.Rider.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.Rider.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.2D.Sprite.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.2D.Sprite.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.Sysroot.Linux_x86_64">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.Sysroot.Linux_x86_64.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.VisualStudio.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.VisualStudio.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.Toolchain.Linux-x86_64">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.Toolchain.Linux-x86_64.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.SysrootPackage.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.SysrootPackage.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.TextMeshPro">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.TextMeshPro.dll</HintPath>
+ </Reference>
+ <Reference Include="Unity.PlasticSCM.Editor">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/Unity.PlasticSCM.Editor.dll</HintPath>
+ </Reference>
+ <Reference Include="UnityEditor.UI">
+ <HintPath>/home/kurwa/shshittyremake/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
+ </Reference>
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>

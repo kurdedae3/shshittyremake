@@ -38,7 +38,7 @@ public class GameControllerScript : MonoBehaviour
 		}
 		if (this.mode == "hard")
 		{
-			baldiScrpt.speed *= 2.75f;
+			baldiScrpt.speed *= 3.5f; //JESCZE SYZSBCIEJ 
 		}
 		this.schoolMusic.Play(); //Play the school music
 		this.LockMouse(); //Prevent the mouse from moving
@@ -47,7 +47,6 @@ public class GameControllerScript : MonoBehaviour
 		this.gameOverDelay = 0.5f;
 	}
 
-	// Token: 0x06000965 RID: 2405 RVA: 0x00021B5C File Offset: 0x0001FF5C
 	private void Update()
 	{
 		if (!this.learningActive)
@@ -131,7 +130,7 @@ public class GameControllerScript : MonoBehaviour
 		{
 			this.warning.SetActive(false); //Set the warning text to be invisible
 		}
-		if (this.player.stamina < 0f) //poorly made, like my health irl
+		if (this.player.stamina < 0f) //bullshit
         {
             this.warning.SetActive(true);
 			this.sliderfill.GetComponent<Image>().color = Color.red;
@@ -204,7 +203,6 @@ public class GameControllerScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000966 RID: 2406 RVA: 0x00021F8C File Offset: 0x0002038C
 	private void UpdateNotebookCount()
 	{
 		if (this.mode != "endless") //if (this.mode == "story" || this.mode == "fast" || this.mode == "speedrun" || this.mode == "casmode" || this.mode == "placeholder")
